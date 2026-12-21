@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Yayasan Cahaya Nusantara Digital — Digital Literacy for Rural Indonesia</title>
+<meta name="description" content="Yayasan Cahaya Nusantara Digital empowers rural communities in Indonesia through digital literacy, youth education, and access to technology.">
+<style>
+  :root{
+    --teal:#0f766e; --teal-dark:#115e59; --blue:#0369a1;
+    --ink:#0f172a; --muted:#475569; --line:#e2e8f0;
+    --bg:#f8fafc; --white:#fff;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.65;color:var(--ink);background:var(--bg)}
+  .wrap{max-width:960px;margin:0 auto;padding:0 20px}
+  a{color:inherit}
+  nav{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+  .nav-inner{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px 20px;max-width:960px;margin:0 auto}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:.95rem;text-decoration:none;color:var(--ink)}
+  .brand-dot{width:30px;height:30px;border-radius:8px;background:linear-gradient(135deg,var(--teal),var(--blue));display:flex;align-items:center;justify-content:center;color:#fff;font-size:.85rem;font-weight:800}
+  .nav-links{display:flex;gap:18px;font-size:.9rem;flex-wrap:wrap}
+  .nav-links a{text-decoration:none;color:var(--muted);font-weight:500}
+  .nav-links a:hover{color:var(--teal)}
+  @media(max-width:640px){
+    .nav-links{gap:12px;font-size:.8rem;overflow-x:auto;white-space:nowrap;padding-bottom:2px}
+    .brand span{display:none}
+  }
+  header.hero{background:linear-gradient(135deg,#0f766e 0%,#0369a1 100%);color:#fff;padding:78px 0 66px;text-align:center}
+  .hero h1{font-size:clamp(1.7rem,4vw,2.4rem);line-height:1.2;margin-bottom:12px}
+  .hero p{opacity:.92;font-size:clamp(1rem,2.2vw,1.12rem);max-width:620px;margin:0 auto 26px}
+  .btn-row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+  .btn{display:inline-block;padding:11px 22px;border-radius:8px;text-decoration:none;font-weight:600;font-size:.95rem}
+  .btn-primary{background:#fff;color:var(--teal-dark)}
+  .btn-ghost{border:1.5px solid rgba(255,255,255,.6);color:#fff}
+  .btn-ghost:hover{background:rgba(255,255,255,.12)}
+  section{padding:56px 0}
+  section + section{border-top:1px solid var(--line)}
+  .eyebrow{text-transform:uppercase;letter-spacing:.08em;font-size:.75rem;font-weight:700;color:var(--teal);margin-bottom:8px}
+  h2{font-size:clamp(1.2rem,2.6vw,1.45rem);margin-bottom:16px}
+  p{margin-bottom:14px;color:var(--muted)}
+  p.lead{color:var(--ink);font-size:1.02rem}
+  .section-head{max-width:640px;margin-bottom:28px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+  .card{background:var(--white);border:1px solid var(--line);border-radius:12px;padding:20px;transition:.15s}
+  .card:hover{box-shadow:0 6px 20px rgba(15,23,42,.07)}
+  .card h3{font-size:1rem;margin-bottom:6px;color:var(--ink)}
+  .card p{font-size:.92rem;margin:0}
+  .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:18px;text-align:center}
+  .stat{background:var(--white);border:1px solid var(--line);border-radius:12px;padding:22px 12px}
+  .stat strong{display:block;font-size:1.9rem;color:var(--teal);line-height:1.1}
+  .stat span{font-size:.86rem;color:var(--muted)}
+  .gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
+  .gallery img{width:100%;height:170px;object-fit:cover;border-radius:10px;border:1px solid var(--line);display:block}
+  .quote{background:var(--white);border:1px solid var(--line);border-left:4px solid var(--teal);border-radius:10px;padding:18px 20px}
+  .quote p{font-style:italic;color:var(--ink);margin-bottom:10px}
+  .quote cite{font-style:normal;font-size:.85rem;color:var(--muted)}
+  .team{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:18px;text-align:center}
+  .team img{width:96px;height:96px;border-radius:50%;object-fit:cover;margin:0 auto 10px;display:block;border:3px solid #fff;box-shadow:0 2px 8px rgba(15,23,42,.1)}
+  .team h3{font-size:.98rem;margin-bottom:2px}
+  .team span{font-size:.84rem;color:var(--muted)}
+  .list{display:grid;gap:10px}
+  .list-item{display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--white);border:1px solid var(--line);border-radius:10px;padding:14px 16px;text-decoration:none;transition:.15s}
+  .list-item:hover{border-color:var(--teal)}
+  .list-item strong{font-size:.94rem;font-weight:600}
+  .list-item span{font-size:.8rem;color:var(--muted);white-space:nowrap}
+  .partners{display:flex;flex-wrap:wrap;gap:10px}
+  .partners span{background:var(--white);border:1px solid var(--line);border-radius:8px;padding:8px 14px;font-size:.86rem;color:var(--muted);font-weight:500}
+  .contact{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+  .contact .card h3{color:var(--teal);font-size:.85rem;text-transform:uppercase;letter-spacing:.05em}
+  .contact .card a{color:var(--ink);text-decoration:none;font-weight:500}
+  .contact .card a:hover{color:var(--teal)}
+  footer{background:#0f172a;color:#cbd5e1;padding:34px 0;text-align:center;font-size:.9rem}
+  footer a{color:#5eead4;text-decoration:none}
+  footer p{margin:4px 0;color:#cbd5e1}
+</style>
+</head>
+<body>
+<nav>
+  <div class="nav-inner">
+    <a class="brand" href="#top">
+      <span class="brand-dot">CN</span>
+      <span>Yayasan Cahaya Nusantara Digital</span>
+    </a>
+    <div class="nav-links">
+      <a href="#about">About</a>
+      <a href="#programs">Programs</a>
+      <a href="#impact">Impact</a>
+      <a href="#gallery">Gallery</a>
+      <a href="#team">Team</a>
+      <a href="#reports">Reports</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </div>
+</nav>
+<header class="hero" id="top">
+  <div class="wrap">
+    <h1>Yayasan Cahaya Nusantara Digital</h1>
+    <p>Empowering rural communities in Indonesia through digital literacy, youth education, and access to technology.</p>
+    <div class="btn-row">
+      <a class="btn btn-primary" href="#programs">Our Programs</a>
+      <a class="btn btn-ghost" href="#contact">Partner With Us</a>
+    </div>
+  </div>
+</header>
+<section id="about">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">About Us</div>
+      <h2>Every village deserves the tools to thrive in a digital economy</h2>
+    </div>
+    <p class="lead">Yayasan Cahaya Nusantara Digital is a non-profit foundation based in Yogyakarta, Indonesia. Since 2021, we have worked with rural communities across Yogyakarta and Central Java to close the digital divide through after-school classes, women's tech training, village digital libraries, and student scholarships.</p>
+    <p>We believe geography should not determine opportunity. Our programs are designed with local communities — not for them — and run by a small team of staff, volunteers, and community facilitators who live and work in the villages we serve.</p>
+  </div>
+</section>
+<section id="programs" style="background:#fff">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">Programs</div>
+      <h2>What we do</h2>
+    </div>
+    <div class="grid">
+      <div class="card">
+        <h3>Kelas Pijar</h3>
+        <p>After-school digital literacy classes for children in 4 rural villages. Curriculum covers basic computing, internet safety, and creative tools.</p>
+      </div>
+      <div class="card">
+        <h3>Perempuan Melek Digital</h3>
+        <p>Smartphone and e-commerce training for women entrepreneurs — from product photography to online marketplaces and digital bookkeeping.</p>
+      </div>
+      <div class="card">
+        <h3>Perpustakaan Digital Desa</h3>
+        <p>Shared tablet libraries placed in community halls, giving villagers free access to learning materials, e-books, and online courses.</p>
+      </div>
+      <div class="card">
+        <h3>Beasiswa Nusantara</h3>
+        <p>Small grants and mentorship for high school students from underprivileged families to continue their education.</p>
+      </div>
+    </div>
+  </div>
+</section>
+<section id="impact">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">Impact 2021–2024</div>
+      <h2>Our results so far</h2>
+    </div>
+    <div class="stats">
+      <div class="stat"><strong>150+</strong><span>Children in classes</span></div>
+      <div class="stat"><strong>80+</strong><span>Women trained</span></div>
+      <div class="stat"><strong>4</strong><span>Village digital libraries</span></div>
+      <div class="stat"><strong>12</strong><span>Active volunteers</span></div>
+    </div>
+  </div>
+</section>
+<section id="gallery" style="background:#fff">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">Gallery</div>
+      <h2>From the field</h2>
+    </div>
+    <div class="gallery">
+      <img src="https://images.unsplash.com/photo-1503676260728-1c00da094a0b?auto=format&fit=crop&w=600&q=60" alt="Children in classroom">
+      <img src="https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=600&q=60" alt="Digital literacy class">
+      <img src="https://images.unsplash.com/photo-1573164713988-8665fc963095?auto=format&fit=crop&w=600&q=60" alt="Women learning technology">
+      <img src="https://images.unsplash.com/photo-1497633762265-9d179a990aa6?auto=format&fit=crop&w=600&q=60" alt="Community library">
+      <img src="https://images.unsplash.com/photo-1427504494785-3a9ca7044f45?auto=format&fit=crop&w=600&q=60" alt="Training session">
+      <img src="https://images.unsplash.com/photo-1559027615-cd4628902d4a?auto=format&fit=crop&w=600&q=60" alt="Volunteers in community">
+    </div>
+  </div>
+</section>
+<section id="testimonials">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">Voices</div>
+      <h2>What participants say</h2>
+    </div>
+    <div class="grid">
+      <div class="quote">
+        <p>"Sekarang saya bisa jualan online dan catat keuangan pakai HP. Omzet naik hampir dua kali lipat."</p>
+        <cite>— Ibu Sari, peserta Perempuan Melek Digital, Sleman</cite>
+      </div>
+      <div class="quote">
+        <p>"Kelas Pijar bikin anak saya semangat sekolah. Dia sekarang bisa bikin presentasi sendiri di komputer."</p>
+        <cite>— Pak Dedi, orang tua siswa, Bantul</cite>
+      </div>
+      <div class="quote">
+        <p>"Perpustakaan digital desa jadi tempat belajar favorit anak-anak setiap sore."</p>
+        <cite>— Bu Ratna, pengurus balai desa, Gunungkidul</cite>
+      </div>
+    </div>
+  </div>
+</section>
+<section id="team" style="background:#fff">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">Our Team</div>
+      <h2>People behind the programs</h2>
+    </div>
+    <div class="team">
+      <div>
+        <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=300&q=60" alt="Founder">
+        <h3>Raka Aditya Pratama</h3>
+        <span>Founder &amp; Director</span>
+      </div>
+      <div>
+        <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=300&q=60" alt="Program Manager">
+        <h3>Nadia Kusuma Putri</h3>
+        <span>Program Manager</span>
+      </div>
+      <div>
+        <img src="https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&w=300&q=60" alt="Field Coordinator">
+        <h3>Bagas Wicaksono</h3>
+        <span>Field Coordinator</span>
+      </div>
+      <div>
+        <img src="https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&w=300&q=60" alt="Partnerships">
+        <h3>Ayu Lestari</h3>
+        <span>Partnerships &amp; Communications</span>
+      </div>
+    </div>
+  </div>
+</section>
+<section id="reports">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">Transparency</div>
+      <h2>Reports &amp; documentation</h2>
+    </div>
+    <div class="list">
+      <a class="list-item" href="mailto:halo@yayasancahayanusantara.org?subject=Request%20Annual%20Report%202024">
+        <strong>Annual Report 2024</strong><span>Request via email →</span>
+      </a>
+      <a class="list-item" href="mailto:halo@yayasancahayanusantara.org?subject=Request%20Program%20Evaluation%202024">
+        <strong>Program Evaluation Summary 2024</strong><span>Request via email →</span>
+      </a>
+      <a class="list-item" href="mailto:halo@yayasancahayanusantara.org?subject=Request%20Financial%20Summary%202024">
+        <strong>Financial Summary 2024</strong><span>Request via email →</span>
+      </a>
+    </div>
+  </div>
+</section>
+<section id="partners" style="background:#fff">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">Partners &amp; Supporters</div>
+      <h2>Working together with</h2>
+    </div>
+    <div class="partners">
+      <span>Desa Sumberrejo</span>
+      <span>Desa Argomulyo</span>
+      <span>Desa Trihanggo</span>
+      <span>Desa Sidomulyo</span>
+      <span>Komunitas Guru Digital</span>
+      <span>Perpustakaan Daerah DIY</span>
+    </div>
+  </div>
+</section>
+<section id="contact">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">Contact</div>
+      <h2>Get in touch</h2>
+      <p class="lead">We welcome partnerships, volunteers, and donors who care about digital inclusion in rural Indonesia.</p>
+    </div>
+    <div class="contact">
+      <div class="card">
+        <h3>Email</h3>
+        <p><a href="mailto:halo@yayasancahayanusantara.org">halo@yayasancahayanusantara.org</a></p>
+      </div>
+      <div class="card">
+        <h3>Address</h3>
+        <p>Jl. Kaliurang KM 7, Sleman<br>Yogyakarta 55581, Indonesia</p>
+      </div>
+      <div class="card">
+        <h3>Hours</h3>
+        <p>Monday – Friday<br>09:00 – 17:00 WIB</p>
+      </div>
+    </div>
+  </div>
+</section>
+<footer>
+  <div class="wrap">
+    <p>Yayasan Cahaya Nusantara Digital · Yogyakarta, Indonesia</p>
+    <p><a href="mailto:halo@yayasancahayanusantara.org">halo@yayasancahayanusantara.org</a> · www.yayasancahayanusantara.org</p>
+    <p style="margin-top:10px;opacity:.6;font-size:.82rem">© 2024 Yayasan Cahaya Nusantara Digital. Registered non-profit foundation.</p>
+  </div>
+</footer>
+</body>
+</html>
